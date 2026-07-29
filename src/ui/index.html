@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Downloader</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <form id="form" novalidate>
+      <label for="url">YouTube URL</label>
+      <input
+        id="url"
+        type="text"
+        placeholder="Paste a YouTube URL"
+        autocomplete="off"
+        spellcheck="false"
+        aria-describedby="url-error"
+        autofocus
+      />
+      <p id="url-error" role="alert" hidden>Paste a full video URL</p>
+      <div class="actions">
+        <div class="segmented" role="radiogroup" aria-label="Format">
+          <label>
+            <input type="radio" name="format" value="mp3" checked />
+            <span>Audio MP3</span>
+          </label>
+          <label>
+            <input type="radio" name="format" value="mp4" />
+            <span>Video MP4</span>
+          </label>
+        </div>
+        <button class="primary" type="submit">Download</button>
+      </div>
+    </form>
+
+    <section class="folder">
+      <div>
+        <span class="caption">Save to</span>
+        <span id="path"></span>
+      </div>
+      <button id="choose" type="button">Change</button>
+      <button id="open" type="button">Open</button>
+    </section>
+
+    <section class="downloads">
+      <header>
+        <h1>Downloads</h1>
+        <button id="clear" type="button" hidden>Clear</button>
+      </header>
+      <ul id="tasks"></ul>
+      <p id="empty">No downloads yet</p>
+    </section>
+
+    <dialog id="playlist-dialog" aria-labelledby="playlist-title">
+      <form method="dialog">
+        <h2 id="playlist-title">
+          Are you sure to download the entire playlist?
+        </h2>
+        <p>
+          This link is a playlist or channel, not a single video.<br />Every
+          item in it will be downloaded.
+        </p>
+        <div class="dialog-actions">
+          <button value="cancel" autofocus>Cancel</button>
+          <button class="primary" value="confirm">Download all</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="update-dialog" aria-labelledby="update-title">
+      <form method="dialog">
+        <h2 id="update-title">A new version is available</h2>
+        <p id="update-message" role="status"></p>
+        <div id="update-bar" class="bar" hidden><div></div></div>
+        <div id="update-actions" class="dialog-actions">
+          <button id="update-later" autofocus>Later</button>
+          <button id="update-install" class="primary" type="button">
+            Update
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <template id="task-template">
+      <li>
+        <div class="task-head">
+          <span class="task-title"></span>
+          <span class="task-format"></span>
+        </div>
+        <div class="bar"><div></div></div>
+        <span class="task-status"></span>
+      </li>
+    </template>
+    <script src="app.js"></script>
+  </body>
+</html>

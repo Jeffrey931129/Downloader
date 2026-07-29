@@ -1,0 +1,33 @@
+# Miscellaneous
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Build artifacts (PyInstaller, Inno Setup)
+/build/
+/dist/
+/release/
+*.exe
+*.spec
+
+# Local FFmpeg binaries
+/ffmpeg/
+
+# Secrets
+.env
+.env.*
+*.pem
+cookies.txt
+
+# Local AI tooling
+.claude/
+CLAUDE.md
